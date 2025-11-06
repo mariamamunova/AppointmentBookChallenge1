@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.Scanner;
 public class Main
 {
-    public static void main(String[] args)
+    public static void main(String[] args) throws IOException
     {
         boolean[][] schedule = new boolean[8][60];
         AppointmentBook a = new AppointmentBook(schedule);
@@ -29,11 +29,12 @@ public class Main
             b.printPeriod(period);
             period++;
         }
-        b.printPeriod(4);
-        System.out.println(b.makeAppointment(2, 4, 22));
-        System.out.println(b.makeAppointment(3, 4, 33));
-        System.out.println(b.makeAppointment(2, 4, 30));
-        b.printPeriod(4);
+        System.out.println(read());
+//        b.printPeriod(4);
+//        System.out.println(b.makeAppointment(2, 4, 22));
+//        System.out.println(b.makeAppointment(3, 4, 33));
+//        System.out.println(b.makeAppointment(2, 4, 30));
+//        b.printPeriod(4);
     }
     public static int read() throws FileNotFoundException
     {
@@ -49,8 +50,10 @@ public class Main
             }
             AppointmentBook a = new AppointmentBook(readSchedule(schedule));
             schedule = "";
-            if (a.makeAppointment(s.nextInt(), s.nextInt(), s.nextInt()));
-            meetings++;
+            if (a.makeAppointment(s.nextInt(), s.nextInt(), s.nextInt()))
+            {
+                meetings++;
+            }
         }
         return meetings;
     }
